@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería y cofre · Realidad aumentada</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+  <script defer src="interaccion.js"></script>
+</head>
+<body>
+  <main id="interfaz">
+    <h1>Galería y cofre</h1>
+    <p id="aviso" role="status">Permite el acceso a la cámara y apunta a Hiro o Kanji.</p>
+    <div class="marcadores" aria-label="Detección de marcadores">
+      <span id="estado-hiro">Hiro: buscando</span>
+      <span id="estado-kanji">Kanji: buscando</span>
+    </div>
+    <div class="controles">
+      <label class="boton">Cargar foto<input type="file" id="foto" accept="image/*"></label>
+      <button id="luz" type="button" aria-pressed="false">Luz cálida</button>
+      <a class="boton" href="marcadores.html">Marcadores</a>
+    </div>
+  </main>
+
+  <a-scene embedded vr-mode-ui="enabled: false"
+    renderer="antialias: true; colorManagement: true"
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.5">
+    <a-assets>
+      <img id="arte" src="assets/galeria.svg" alt="">
+    </a-assets>
+
+    <a-entity light="type: ambient; intensity: 1.05; color: #ffffff"></a-entity>
+    <a-entity id="luz-escena" position="1 3 2"
+      light="type: directional; intensity: 1.2; color: #d3e8ff"></a-entity>
+
+    <a-marker id="hiro" preset="hiro" smooth="true" smoothCount="5"
+      smoothTolerance="0.01" smoothThreshold="2" emitevents="true">
+      <a-entity scale="0.78 0.78 0.78">
+        <a-box position="0 0 0" width="1.65" height="0.08" depth="1.3" color="#183242"></a-box>
+        <a-box position="0 0.57 -0.57" width="1.65" height="1.1" depth="0.07" color="#335b69"></a-box>
+        <a-box position="-0.79 0.43 -0.14" width="0.07" height="0.8" depth="0.85" color="#335b69"></a-box>
+        <a-box position="0 0.67 -0.515" width="1.1" height="0.73" depth="0.035" color="#e1b16a"></a-box>
+        <a-plane id="cuadro" position="0 0.67 -0.485" width="1.02" height="0.65"
+          material="shader: flat; src: #arte; side: double"></a-plane>
+        <a-cylinder position="-0.49 0.15 0.29" radius="0.21" height="0.23" color="#6a8494"></a-cylinder>
+        <a-sphere position="-0.49 0.44 0.29" radius="0.16" color="#76dbd1"></a-sphere>
+        <a-cylinder position="0.48 0.15 0.29" radius="0.21" height="0.23" color="#6a8494"></a-cylinder>
+        <a-box position="0.48 0.46 0.29" width="0.27" height="0.27" depth="0.27" color="#d3a6ea"
+          animation="property: rotation; from: 15 0 0; to: 15 360 0; dur: 5200; easing: linear; loop: true"></a-box>
+      </a-entity>
+    </a-marker>
+
+    <a-marker id="kanji" preset="kanji" smooth="true" smoothCount="5"
+      smoothTolerance="0.01" smoothThreshold="2" emitevents="true">
+      <a-entity scale="0.76 0.76 0.76">
+        <a-box position="0 0 0" width="1.65" height="0.08" depth="1.25" color="#284d4a"></a-box>
+        <a-box position="0 0.25 0.03" width="1.1" height="0.42" depth="0.65" color="#794629"></a-box>
+        <a-box position="0 0.5 0.03" width="1.14" height="0.15" depth="0.69" color="#a96538"></a-box>
+        <a-box position="-0.35 0.4 0.03" width="0.085" height="0.42" depth="0.71" color="#d6a140"></a-box>
+        <a-box position="0.35 0.4 0.03" width="0.085" height="0.42" depth="0.71" color="#d6a140"></a-box>
+        <a-box position="0 0.41 0.374" width="0.19" height="0.18" depth="0.055" color="#ffcf63"></a-box>
+        <a-cylinder position="-0.52 0.07 0.47" radius="0.095" height="0.06" color="#e6ae38"></a-cylinder>
+        <a-cylinder position="-0.35 0.07 0.5" radius="0.075" height="0.06" color="#f5c04b"></a-cylinder>
+        <a-octahedron position="-0.35 0.8 0.03" radius="0.19" color="#55dbc7"
+          animation="property: rotation; to: 0 360 0; dur: 3800; easing: linear; loop: true"></a-octahedron>
+        <a-octahedron position="0.32 0.76 0.08" radius="0.15" color="#9b82ff"
+          animation="property: rotation; to: 0 360 0; dur: 5500; easing: linear; loop: true"></a-octahedron>
+        <a-entity rotation="0 0 -18"
+          animation="property: position; from: 0 1.07 0; to: 0 1.22 0; dur: 1100; dir: alternate; easing: easeInOutSine; loop: true">
+          <a-box position="0 0.14 0" width="0.07" height="0.43" depth="0.035" color="#d9edf5"></a-box>
+          <a-cone position="0 0.405 0" radius-bottom="0.044" radius-top="0" height="0.10" color="#d9edf5"></a-cone>
+          <a-box position="0 -0.08 0" width="0.23" height="0.06" depth="0.07" color="#f2be58"></a-box>
+          <a-cylinder position="0 -0.17 0" radius="0.04" height="0.14" color="#684334"></a-cylinder>
+        </a-entity>
+      </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>

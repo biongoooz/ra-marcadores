@@ -1,0 +1,45 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #142b38; }
+#interfaz {
+  position: fixed;
+  z-index: 10;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  max-width: 460px;
+  padding: 14px;
+  border-radius: 14px;
+  color: #f4faff;
+  background: #102431ed;
+  pointer-events: auto;
+}
+h1 { font-size: 1.2rem; margin: 0 0 5px; }
+p { margin: 0 0 9px; font-size: .88rem; }
+.marcadores, .controles { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.marcadores { margin-bottom: 9px; }
+.marcadores span { padding: 4px 8px; border-radius: 7px; background: #314756; font-size: .82rem; }
+.marcadores .detectado { background: #146271; }
+.boton, button {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #638293;
+  border-radius: 7px;
+  background: #1f3949;
+  color: #fff;
+  font: inherit;
+  font-size: .85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:focus-within, button:focus-visible, a:focus-visible { outline: 2px solid #84ebdc; }
+button[aria-pressed="true"] { background: #5b4029; }
+.boton input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

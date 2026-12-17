@@ -1,0 +1,27 @@
+PRÁCTICA DE REALIDAD AUMENTADA · HIRO Y KANJI
+
+Archivos iniciales: index.html, interaccion.js, estilos.css, marcadores.html y assets/.
+index.html abre la escena. marcadores.html muestra los dos patrones listos para imprimir.
+Hiro activa la galería. Kanji activa el cofre. La cámara es compartida.
+
+PUBLICAR EN GITHUB PAGES
+1. Extrae todo el ZIP. En GitHub crea un repositorio público nuevo, por ejemplo ra-marcadores.
+2. Sube el contenido de RA_Marcadores, con index.html y assets/ en la raíz del repositorio.
+3. Guarda los cambios. Abre Settings > Pages y configura Deploy from a branch, main y / (root).
+4. Abre el enlace HTTPS de Pages en el teléfono. Acepta el permiso de cámara. Se necesita internet para cargar A-Frame y AR.js.
+5. En tu computadora, abre marcadores.html desde el ZIP extraído o desde la misma página publicada.
+   Puedes imprimirlo. Apunta el teléfono al patrón completo, incluido el borde negro.
+6. Antes de publicar, revisa los archivos que subes: la foto elegida con Cargar foto se usa localmente
+   en esa sesión, así que puedes hacer la práctica sin subir tu foto al repositorio.
+
+TUS EVIDENCIAS
+- Hiro: el indicador detectado y la galería mostrando tu foto, elegida con Cargar foto.
+- Kanji: el indicador detectado y el cofre visible.
+- Los dos marcadores: ambos indicadores detectados y los dos modelos en una sola captura.
+- Opcional para documentar la publicación: la vista de GitHub Pages con la URL de tu proyecto.
+Comparte aquí las capturas y el enlace de Pages para completar el reporte.
+
+ORIGEN DE LOS MARCADORES
+Plantillas de ARToolKit, repositorio artoolkitx/artoolkit5, carpeta doc/patterns:
+https://github.com/artoolkitx/artoolkit5/tree/master/doc/patterns
+Las copias PNG se generaron a partir de sus respectivos PDF para la hoja imprimible.
